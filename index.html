@@ -1,1 +1,304 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henintsoa Hardy | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b0b12;
+    color: #f5f5f5;
+    line-height: 1.7;
+}
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #252535;
+}
+
+.logo {
+    color: #a78bfa;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+.hero {
+    min-height: 85vh;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tag {
+    color: #a78bfa;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #aaa;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #8b5cf6;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #7042d8;
+}
+
+section {
+    padding: 75px 10%;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.section-title span {
+    color: #a78bfa;
+}
+
+.about p {
+    color: #aaa;
+    max-width: 750px;
+}
+
+.skills, .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.skill, .project {
+    background: #151522;
+    padding: 25px;
+    border: 1px solid #29293c;
+    border-radius: 12px;
+}
+
+.skill h3, .project h3 {
+    color: #a78bfa;
+    margin-bottom: 10px;
+}
+
+.skill p, .project p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.project .status {
+    color: #a78bfa;
+    font-size: 12px;
+}
+
+.contact {
+    text-align: center;
+    background: #12121d;
+}
+
+.contact p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    border-top: 1px solid #252535;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 65px 7%;
+    }
+
+    section {
+        padding: 60px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">HH.</div>
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+    </nav>
+</header>
+
+<section class="hero" id="accueil">
+    <div class="tag">BIENVENUE SUR MON PORTFOLIO</div>
+
+    <h1>Bonjour, je suis<br>
+    <span>Henintsoa Hardy.</span></h1>
+
+    <p>
+        Développeur Web Junior spécialisé en Laravel et PHP.
+        Je conçois des applications web et j'aime transformer
+        les idées en solutions numériques.
+    </p>
+
+    <div>
+        <a href="#projets" class="btn">Découvrir mes projets</a>
+    </div>
+</section>
+
+<section class="about" id="apropos">
+    <h2 class="section-title">À <span>propos</span></h2>
+
+    <p>
+        Je suis Henintsoa Hardy Razafiarivony, diplômé
+        d'une Licence en Informatique.
+        Passionné par le développement web, je m'intéresse
+        particulièrement à la création d'applications
+        permettant de simplifier la gestion des activités
+        professionnelles.
+        <br><br>
+        Sérieux, organisé et motivé, j'aime apprendre,
+        relever de nouveaux défis et améliorer mes compétences
+        à travers des projets concrets.
+    </p>
+</section>
+
+<section id="competences">
+    <h2 class="section-title">Mes <span>compétences</span></h2>
+
+    <div class="skills">
+        <div class="skill">
+            <h3>Laravel</h3>
+            <p>Développement d'applications web avec Laravel.</p>
+        </div>
+
+        <div class="skill">
+            <h3>PHP</h3>
+            <p>Programmation côté serveur.</p>
+        </div>
+
+        <div class="skill">
+            <h3>MySQL</h3>
+            <p>Conception et gestion de bases de données.</p>
+        </div>
+
+        <div class="skill">
+            <h3>HTML & CSS</h3>
+            <p>Création et mise en forme de pages web.</p>
+        </div>
+    </div>
+</section>
+
+<section id="projets">
+    <h2 class="section-title">Mes <span>projets</span></h2>
+
+    <div class="projects">
+        <div class="project">
+            <h3>GSIT - Gestion de stock</h3>
+            <p>
+                Application web de gestion de stock informatique
+                réalisée dans le cadre d'un projet portant
+                sur le cas de la SPAT.
+            </p>
+            <div class="status">Projet académique</div>
+        </div>
+
+        <div class="project">
+            <h3>Gestion commerciale PPN</h3>
+            <p>
+                Projet d'application web pour la gestion
+                des produits, des ventes, des paiements
+                et du stock d'un commerce.
+            </p>
+            <div class="status">En développement</div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Travaillons <span>ensemble</span></h2>
+
+    <p>
+        Vous avez un projet ou une opportunité professionnelle ?
+        N'hésitez pas à me contacter.
+    </p>
+
+    <a href="https://github.com/hardyhenin"
+       target="_blank" class="btn">
+       Mon profil GitHub
+    </a>
+</section>
+
+<footer>
+    © 2026 Henintsoa Hardy - Tous droits réservés.
+</footer>
+
+</body>
+              </html>
+

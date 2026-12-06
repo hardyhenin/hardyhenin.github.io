@@ -3,428 +3,385 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Portfolio de Hardy Henintsoa, développeur web Laravel.">
-<title>Hardy Henintsoa | Portfolio</title>
-
+<meta name="description" content="Portfolio de Hardy Henintsoa, développeur web Laravel à Toamasina.">
+<title>Hardy Henintsoa · Développeur web Laravel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
+:root{--lagon:#0c2b30;--lagon2:#11383e;--ligne:#24524f;--sable:#ece4d0;--brume:#9db8b2;--ylang:#f3c04c;--corail:#ff6b57;
+--display:"Bricolage Grotesque","Arial Black",Arial,sans-serif;--texte:"Figtree",system-ui,Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--texte);background:var(--lagon);color:var(--sable);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ylang);outline-offset:3px;border-radius:4px}
+#fond{position:fixed;inset:0;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1}
+#barre{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ylang),var(--corail));z-index:30}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 7%;background:rgba(12,43,48,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne)}
+.logo{font-family:var(--display);font-weight:800;font-size:23px;color:var(--ylang)}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{font-size:15px;font-weight:500;color:var(--brume);padding:4px 0;border-bottom:2px solid transparent;transition:.2s}
+nav a:hover,nav a.on{color:var(--sable);border-color:var(--corail)}
 
-:root {
-  --bg: #0b0b16;
-  --surface: #151528;
-  --purple: #9b7bff;
-  --text: #f5f3ff;
-  --muted: #aaa6c3;
-  --border: #302b49;
-}
+.hero{padding:80px 7%;display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:center;min-height:88vh}
+.salut{display:inline-block;color:var(--ylang);font-weight:600;margin-bottom:14px;padding:5px 16px;border:1px solid var(--ligne);border-radius:999px;background:rgba(17,56,62,.7)}
+.salut i{display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:#46d39a;animation:pouls 1.8s infinite}
+@keyframes pouls{50%{opacity:.25}}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,7.4vw,102px);line-height:.98;letter-spacing:-.03em;margin-bottom:26px}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l>span{display:block;transform:translateY(110%);animation:monte .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .l:nth-child(2)>span{animation-delay:.12s}
+@keyframes monte{to{transform:none}}
+#mot{background:linear-gradient(90deg,var(--ylang),var(--corail));-webkit-background-clip:text;background-clip:text;color:transparent}
+.curseur{display:inline-block;width:.06em;height:.8em;margin-left:.06em;background:var(--ylang);vertical-align:-.05em;animation:clig 1s steps(1) infinite}
+@keyframes clig{50%{opacity:0}}
+.hero p{color:var(--brume);max-width:540px;margin-bottom:32px;font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font:600 17px var(--texte);cursor:pointer;padding:13px 26px;border-radius:999px;border:1.5px solid var(--ylang);background:var(--ylang);color:var(--lagon);transition:transform .15s,box-shadow .2s;will-change:transform}
+.btn:hover{box-shadow:0 8px 28px rgba(243,192,76,.35)}
+.btn.sec{background:transparent;color:var(--sable);border-color:var(--ligne)}
+.btn.sec:hover{background:var(--lagon2);box-shadow:none}
 
-body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.7;
-}
+.scene{perspective:900px}
+.fiche{background:var(--sable);color:var(--lagon);border-radius:8px;padding:26px 26px 20px;box-shadow:10px 10px 0 var(--corail);transition:transform .15s ease-out;transform:rotate(1.6deg)}
+.fiche h2{font-family:var(--display);font-size:21px;font-weight:800;padding-bottom:12px;border-bottom:2px solid var(--lagon);display:flex;justify-content:space-between;align-items:baseline}
+.fiche h2 small{font:500 13px var(--texte)}
+.fiche dl>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed rgba(12,43,48,.35);font-size:15px}
+.fiche dt{opacity:.7;font-weight:500}.fiche dd{font-weight:600;text-align:right}
+.fiche .ok{color:#0b6b4f}
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+.defile{overflow:hidden;border-block:1px solid var(--ligne);background:var(--lagon2);padding:16px 0}
+.piste{display:flex;gap:56px;width:max-content;animation:defile 30s linear infinite;font-family:var(--display);font-weight:800;font-size:30px;color:transparent;-webkit-text-stroke:1px var(--brume)}
+.piste b{color:var(--ylang);-webkit-text-stroke:0}
+.defile:hover .piste{animation-play-state:paused}
+@keyframes defile{to{transform:translateX(-50%)}}
 
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(11,11,22,.96);
-  border-bottom: 1px solid var(--border);
-  padding: 18px 8%;
-}
+section{padding:90px 7%}
+.titre{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.6vw,54px);line-height:1.05;letter-spacing:-.02em;margin-bottom:32px;max-width:15ch}
+.intro{color:var(--brume);max-width:640px;margin:-10px 0 36px}
+.rev{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rev.vu{opacity:1;transform:none}
 
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
+.cols{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
+.cols .titre{margin:0}
+.cols p{max-width:62ch}.cols p+p{margin-top:18px;color:var(--brume)}
 
-.logo {
-  color: var(--purple);
-  font-size: 24px;
-  font-weight: bold;
-}
+.carte,.projet{position:relative;overflow:hidden;border:1.5px solid var(--ligne);border-radius:10px;padding:26px;background:rgba(17,56,62,.65);transition:border-color .2s}
+.carte::before,.projet::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(243,192,76,.16),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.carte:hover::before,.projet:hover::before{opacity:1}
+.carte:hover,.projet:hover{border-color:var(--ylang)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.carte em{font-style:normal;font-size:13px;font-weight:600;color:var(--ylang);display:block}
+.carte b{font-family:var(--display);font-size:26px;font-weight:800;display:block;line-height:1.2}
 
-nav ul {
-  display: flex;
-  list-style: none;
-  gap: 22px;
-  flex-wrap: wrap;
-}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;align-items:start}
+.projet{display:flex;flex-direction:column;gap:14px;padding:32px}
+.projet h3{font-family:var(--display);font-size:27px;line-height:1.15;font-weight:800}
+.projet p{color:var(--brume)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;font-weight:600;padding:3px 13px;border-radius:999px;border:1px solid var(--ylang);color:var(--ylang)}
+.projet h4{font-family:var(--display);font-size:17px;margin-top:6px}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.galerie button,.vide{aspect-ratio:4/3;border-radius:8px;border:1px solid var(--ligne);overflow:hidden;background:var(--lagon);padding:0;cursor:zoom-in}
+.galerie img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.galerie button:hover img{transform:scale(1.08)}
+.vide{display:grid;place-items:center;text-align:center;font-size:12px;color:var(--brume);cursor:default;padding:6px}
+.etat{margin-top:auto;padding-top:6px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px}
+.etat::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brume)}
+.cours .etat{color:var(--corail)}.cours .etat::before{background:var(--corail);animation:pouls 1.8s infinite}
 
-nav a:hover {
-  color: var(--purple);
-}
+.demo{margin-top:30px;border:1.5px solid var(--ligne);border-radius:12px;background:rgba(12,43,48,.8);padding:26px;max-width:760px}
+.demo h3{font-family:var(--display);font-size:22px;margin-bottom:4px}
+.demo>p{color:var(--brume);font-size:15px;margin-bottom:16px}
+.art{display:grid;grid-template-columns:1fr 110px auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--ligne)}
+.art strong{font-weight:600}
+.niv{height:8px;border-radius:9px;background:var(--ligne);overflow:hidden}
+.niv i{display:block;height:100%;background:#46d39a;border-radius:9px;transition:width .4s,background .3s}
+.niv i.bas{background:var(--corail)}
+.ctl{display:flex;align-items:center;gap:10px}
+.ctl button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ligne);background:transparent;color:var(--sable);font-size:18px;cursor:pointer;transition:.15s}
+.ctl button:hover{background:var(--ylang);color:var(--lagon);border-color:var(--ylang)}
+.ctl output{min-width:28px;text-align:center;font-weight:600}
+#alerte{margin-top:12px;min-height:1.5em;font-size:14px;color:var(--corail);font-weight:600}
 
-section {
-  padding: 85px 8%;
-}
+.contact-box{border:1.5px solid var(--ligne);border-radius:12px;padding:32px;background:rgba(17,56,62,.65);max-width:720px}
+.contact-box p{color:var(--brume);margin-bottom:22px;font-size:19px}
+.lignes{margin-bottom:26px;display:grid;gap:8px}
+.lignes div{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px dashed var(--ligne);padding-bottom:8px}
+.lignes dt{min-width:80px;color:var(--brume)}
+.lignes a{color:var(--ylang);font-weight:600;word-break:break-all}.lignes a:hover{text-decoration:underline}
 
-.hero {
-  min-height: 80vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
+#lb{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(6,20,23,.92);padding:4vw;cursor:zoom-out}
+#lb.ouvert{display:grid}
+#lb img{max-width:100%;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px #000a}
+#lb p{position:absolute;bottom:2vh;left:0;right:0;text-align:center;color:var(--brume);font-size:14px}
+footer{padding:26px 7%;border-top:1px solid var(--ligne);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--brume);font-size:14px;background:var(--lagon)}
 
-.intro {
-  color: var(--purple);
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-h1 {
-  font-size: clamp(38px, 7vw, 68px);
-  line-height: 1.2;
-  margin: 15px 0;
-}
-
-h1 span, h2 span {
-  color: var(--purple);
-}
-
-.hero p {
-  max-width: 650px;
-  color: var(--muted);
-  font-size: 18px;
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 28px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 22px;
-  border-radius: 8px;
-  background: var(--purple);
-  color: #100d20;
-  font-weight: bold;
-  transition: .3s;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-}
-
-.btn-outline {
-  background: transparent;
-  border: 1px solid var(--purple);
-  color: var(--text);
-}
-
-h2 {
-  font-size: 34px;
-  margin-bottom: 20px;
-}
-
-.section-description {
-  color: var(--muted);
-  max-width: 700px;
-  margin-bottom: 30px;
-}
-
-.about-box, .project-card, .skill-card, .contact-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 25px;
-}
-
-.about-box p, .project-card p, .contact-box p {
-  color: var(--muted);
-}
-
-.projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 25px;
-}
-
-.project-card h3 {
-  font-size: 23px;
-  margin-bottom: 12px;
-}
-
-.project-card h4 {
-  margin-top: 22px;
-  margin-bottom: 12px;
-  font-size: 17px;
-}
-
-.project-tag {
-  display: inline-block;
-  margin: 12px 5px 10px 0;
-  padding: 5px 12px;
-  border-radius: 20px;
-  background: #292044;
-  color: #c5b6ff;
-  font-size: 12px;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 15px 0 22px;
-}
-
-.gallery a {
-  display: block;
-  overflow: hidden;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-}
-
-.gallery img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  display: block;
-  transition: .3s;
-}
-
-.gallery a:hover img {
-  transform: scale(1.05);
-}
-
-.skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 15px;
-}
-
-.skill-card {
-  text-align: center;
-  font-weight: bold;
-}
-
-.contact-box a {
-  color: var(--purple);
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-}
-
-@media(max-width: 600px) {
-  header {
-    padding: 15px 5%;
-  }
-
-  nav {
-    justify-content: center;
-  }
-
-  nav ul {
-    justify-content: center;
-    gap: 12px;
-  }
-
-  section {
-    padding: 65px 6%;
-  }
-
-  .gallery img {
-    height: 130px;
-  }
-}
+@media(max-width:860px){.hero,.cols{grid-template-columns:1fr;gap:44px}.hero{min-height:auto;padding-top:56px}section{padding:64px 7%}.grille{grid-template-columns:1fr}}
+@media(max-width:560px){header{justify-content:center}nav{gap:14px;justify-content:center}.art{grid-template-columns:1fr auto}.niv{grid-column:1/-1;grid-row:2}.projet{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.hero h1 .l>span,.rev{transform:none;opacity:1}}
 </style>
 </head>
-
 <body>
+<canvas id="fond" aria-hidden="true"></canvas>
+<div id="barre"></div>
 
 <header>
-<nav>
-  <div class="logo">Hardy.</div>
-  <ul>
-    <li><a href="#accueil">Accueil</a></li>
-    <li><a href="#apropos">À propos</a></li>
-    <li><a href="#projets">Projets</a></li>
-    <li><a href="#competences">Compétences</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<a href="#accueil" class="logo" aria-label="Accueil">Hardy.</a>
+<nav aria-label="Navigation principale">
+<a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
 </nav>
 </header>
 
+<main>
 <section class="hero" id="accueil">
-  <p class="intro">BIENVENUE SUR MON PORTFOLIO</p>
-
-  <h1>Bonjour, je suis<br>
-  <span>Hardy Henintsoa.</span></h1>
-
-  <p>
-    Développeur d'applications web spécialisé dans Laravel.
-    Je conçois des solutions numériques pour répondre
-    aux besoins réels des entreprises.
-  </p>
-
-  <div class="buttons">
-    <a href="#projets" class="btn">Découvrir mes projets</a>
-    <a href="#contact" class="btn btn-outline">Me contacter</a>
-  </div>
+<div>
+<span class="salut"><i></i>Hardy Henintsoa · Toamasina</span>
+<h1>
+<span class="l"><span>Je conçois</span></span>
+<span class="l"><span><span id="mot"></span><span class="curseur"></span></span></span>
+</h1>
+<p>Développeur d’applications web spécialisé dans Laravel. Je crée des solutions numériques qui répondent aux besoins réels des entreprises.</p>
+<div class="btns">
+<a href="#projets" class="btn mag">Découvrir mes projets</a>
+<a href="#contact" class="btn sec mag">Me contacter</a>
+</div>
+</div>
+<div class="scene">
+<aside class="fiche" id="fiche" aria-label="Fiche de présentation">
+<h2>Fiche développeur <small>Réf. HH-2026</small></h2>
+<dl>
+<div><dt>Nom</dt><dd>Hardy Henintsoa</dd></div>
+<div><dt>Formation</dt><dd>Licence en Informatique</dd></div>
+<div><dt>Spécialité</dt><dd>Laravel &amp; PHP</dd></div>
+<div><dt>Base de données</dt><dd>MySQL</dd></div>
+<div><dt>Basé à</dt><dd>Toamasina, Madagascar</dd></div>
+<div><dt>Disponibilité</dt><dd class="ok">En stock</dd></div>
+</dl>
+</aside>
+</div>
 </section>
 
-<section id="apropos">
-  <h2>À <span>propos de moi</span></h2>
+<div class="defile" aria-hidden="true"><div class="piste" id="piste"></div></div>
 
-  <div class="about-box">
-    <p>
-      Je suis Hardy Henintsoa, titulaire d'une Licence en Informatique.
-      Passionné par la technologie et la résolution de problèmes,
-      j'aime apprendre, concevoir et développer des applications
-      adaptées aux besoins des utilisateurs.
-    </p>
-    <br>
-    <p>
-      Mon objectif est de mettre mes compétences au service de projets
-      concrets et de continuer à progresser dans le développement web.
-    </p>
-  </div>
+<section id="apropos">
+<div class="cols rev">
+<h2 class="titre">Résoudre des problèmes, concrètement.</h2>
+<div>
+<p>Je suis titulaire d’une Licence en Informatique. Passionné par la technologie et la résolution de problèmes, j’aime apprendre, concevoir et développer des applications adaptées aux besoins des utilisateurs.</p>
+<p>Mon objectif : mettre mes compétences au service de projets concrets et continuer à progresser dans le développement web.</p>
+</div>
+</div>
 </section>
 
 <section id="projets">
-  <h2>Mes <span>projets</span></h2>
+<h2 class="titre rev">Mes projets.</h2>
+<p class="intro rev">Chaque réalisation est une expérience de plus pour développer mes compétences.</p>
+<div class="grille rev">
 
-  <p class="section-description">
-    Découvrez quelques projets sur lesquels j'ai travaillé.
-    Chaque réalisation représente une expérience et une occasion
-    de développer mes compétences.
-  </p>
+<article class="projet">
+<h3>GSIT, gestion de stock informatique</h3>
+<p>Application web de gestion de stock informatique, réalisée dans le cadre d’un projet académique basé sur le cas de la SPAT, Port de Toamasina.</p>
+<div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>HTML/CSS</span></div>
+<h4>Captures d’écran</h4>
+<div class="galerie" id="galerie">
+<button type="button" data-n="1" aria-label="Agrandir la capture 1"><img src="gsit-1.jpg" alt="GSIT, capture 1" loading="lazy"></button>
+<button type="button" data-n="2" aria-label="Agrandir la capture 2"><img src="gsit-2.jpg" alt="GSIT, capture 2" loading="lazy"></button>
+<button type="button" data-n="3" aria-label="Agrandir la capture 3"><img src="gsit-3.jpg" alt="GSIT, capture 3" loading="lazy"></button>
+</div>
+<p><strong>Fonctionnalités :</strong> entrées et sorties, suivi du stock, gestion des utilisateurs et des rôles, importation et exportation.</p>
+<div class="etat">Projet académique</div>
+</article>
 
-  <div class="projects">
+<article class="projet cours">
+<h3>Gestion de commerce PPN</h3>
+<p>Application web pour faciliter la gestion d’un commerce de produits de première nécessité : ventes, paiements et suivi des stocks.</p>
+<div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span></div>
+<div class="etat">En cours de développement</div>
+</article>
+</div>
 
-    <article class="project-card">
-      <h3>GSIT – Gestion de Stock Informatique</h3>
-
-      <p>
-        Application web de gestion de stock informatique réalisée
-        dans le cadre d'un projet académique basé sur le cas
-        de la SPAT, Port de Toamasina.
-      </p>
-
-      <div>
-        <span class="project-tag">Laravel</span>
-        <span class="project-tag">PHP</span>
-        <span class="project-tag">MySQL</span>
-        <span class="project-tag">HTML/CSS</span>
-      </div>
-
-      <h4>Captures d'écran du projet</h4>
-
-      <div class="gallery">
-        <a href="gsit-1.jpg" target="_blank">
-          <img src="gsit-1.jpg" alt="GSIT - Capture 1">
-        </a>
-
-        <a href="gsit-2.jpg" target="_blank">
-          <img src="gsit-2.jpg" alt="GSIT - Capture 2">
-        </a>
-
-        <a href="gsit-3.jpg" target="_blank">
-          <img src="gsit-3.jpg" alt="GSIT - Capture 3">
-        </a>
-        
-      </div>
-
-      <p>
-        <strong>Fonctionnalités :</strong>
-        gestion des entrées et sorties, suivi du stock,
-        gestion des utilisateurs et des rôles, outils
-        d'importation et d'exportation.
-      </p>
-    </article>
-
-    <article class="project-card">
-      <h3>Gestion de Commerce PPN</h3>
-
-      <p>
-        Application web destinée à faciliter la gestion
-        d'un commerce de produits de première nécessité :
-        ventes, paiements et suivi des stocks.
-      </p>
-
-      <div>
-        <span class="project-tag">Laravel</span>
-        <span class="project-tag">PHP</span>
-        <span class="project-tag">MySQL</span>
-      </div>
-
-      <p>Projet en cours de développement.</p>
-    </article>
-
-  </div>
+<div class="demo rev">
+<h3>Essaie une mini-gestion de stock</h3>
+<p>Un aperçu de ce que je construis : clique sur + ou − pour enregistrer une entrée ou une sortie.</p>
+<div id="stock"></div>
+<div id="alerte" role="status" aria-live="polite"></div>
+</div>
 </section>
 
 <section id="competences">
-  <h2>Mes <span>compétences</span></h2>
-
-  <p class="section-description">
-    Les technologies et outils que j'utilise dans mes projets.
-  </p>
-
-  <div class="skills">
-    <div class="skill-card">Laravel</div>
-    <div class="skill-card">PHP</div>
-    <div class="skill-card">MySQL</div>
-    <div class="skill-card">HTML / CSS</div>
-    <div class="skill-card">JavaScript</div>
-    <div class="skill-card">Git / GitHub</div>
-    <div class="skill-card">Microsoft Excel</div>
-    <div class="skill-card">Word / PowerPoint</div>
-  </div>
+<h2 class="titre rev">Mes outils.</h2>
+<p class="intro rev">Les technologies que j’utilise dans mes projets.</p>
+<div class="cartes rev">
+<div class="carte"><em>Framework</em><b>Laravel</b></div>
+<div class="carte"><em>Langage serveur</em><b>PHP</b></div>
+<div class="carte"><em>Base de données</em><b>MySQL</b></div>
+<div class="carte"><em>Interface</em><b>HTML / CSS</b></div>
+<div class="carte"><em>Interactivité</em><b>JavaScript</b></div>
+<div class="carte"><em>Versions</em><b>Git / GitHub</b></div>
+<div class="carte"><em>Bureautique</em><b>Microsoft Excel</b></div>
+<div class="carte"><em>Bureautique</em><b>Word / PowerPoint</b></div>
+</div>
 </section>
 
 <section id="contact">
-  <h2>Me <span>contacter</span></h2>
-
-  <div class="contact-box">
-    <p>Vous avez un projet ou une opportunité à me proposer ?</p>
-
-    <p>
-      <strong>Email :</strong>
-      <a href="mailto:henintsoa_hardy28@gmail.com">
-        henintsoa_hardy28@gmail.com
-      </a>
-    </p>
-
-    <p>
-      <strong>GitHub :</strong>
-      <a href="https://github.com/hardyhenin" target="_blank">
-        github.com/hardyhenin
-      </a>
-    </p>
-
-    <div class="buttons">
-      <a class="btn" href="mailto:henintsoa_hardy28@gmail.com">
-        Envoyer un email
-      </a>
-    </div>
-  </div>
+<h2 class="titre rev">Me contacter.</h2>
+<div class="contact-box rev">
+<p>Vous avez un projet ou une opportunité à me proposer ?</p>
+<dl class="lignes">
+<div><dt>Email</dt><dd><a href="mailto:henintsoa_hardy28@gmail.com">henintsoa_hardy28@gmail.com</a></dd></div>
+<div><dt>GitHub</dt><dd><a href="https://github.com/hardyhenin" target="_blank" rel="noopener">github.com/hardyhenin</a></dd></div>
+</dl>
+<div class="btns">
+<a class="btn mag" href="mailto:henintsoa_hardy28@gmail.com">Envoyer un email</a>
+<button type="button" class="btn sec" id="copie">Copier mon adresse</button>
+</div>
+</div>
 </section>
+</main>
 
-<footer>
-  © 2026 Hardy Henintsoa — Tous droits réservés.
-</footer>
+<div id="lb" role="dialog" aria-label="Capture agrandie"><img alt=""><p>Clique ou appuie sur Échap pour fermer</p></div>
+<footer><span>© 2026 Hardy Henintsoa. Tous droits réservés.</span><span>Fait à Toamasina, Madagascar</span></footer>
 
+<script>
+(function(){
+var calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Mots qui s'écrivent */
+var mots=["des applications web.","des outils de gestion.","des projets Laravel.","des stocks bien tenus."],
+    el=document.getElementById("mot"),m=0,c=0,sup=false;
+function ecrit(){
+  var t=mots[m];
+  if(calme){el.textContent=t;return}
+  el.textContent=t.slice(0,c);
+  if(!sup&&c<t.length){c++;setTimeout(ecrit,70)}
+  else if(!sup){sup=true;setTimeout(ecrit,1700)}
+  else if(c>0){c--;setTimeout(ecrit,35)}
+  else{sup=false;m=(m+1)%mots.length;setTimeout(ecrit,250)}
+}
+ecrit();
+
+/* Bandeau défilant */
+var tags=["Laravel","PHP","MySQL","JavaScript","Git","GitHub","Gestion de stock","Toamasina"],h="";
+tags.forEach(function(t){h+="<span>"+t+"</span><b>✦</b>"});
+document.getElementById("piste").innerHTML=h+h;
+
+/* Barre de progression et menu actif */
+var barre=document.getElementById("barre"),liens=[].slice.call(document.querySelectorAll("nav a"));
+addEventListener("scroll",function(){
+  var d=document.documentElement;
+  barre.style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+"%";
+},{passive:true});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting)liens.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})
+})},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section[id]").forEach(function(s){so.observe(s)});
+
+/* Apparition au défilement */
+var ro=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){e.target.classList.add("vu");ro.unobserve(e.target)}
+})},{threshold:.12});
+document.querySelectorAll(".rev").forEach(function(n){ro.observe(n)});
+
+/* Projecteur sur les cartes */
+document.querySelectorAll(".carte,.projet").forEach(function(n){
+  n.addEventListener("pointermove",function(e){
+    var r=n.getBoundingClientRect();
+    n.style.setProperty("--x",(e.clientX-r.left)+"px");
+    n.style.setProperty("--y",(e.clientY-r.top)+"px");
+  });
+});
+
+/* Galerie : capture manquante + agrandissement */
+var lb=document.getElementById("lb"),lbi=lb.querySelector("img");
+document.querySelectorAll("#galerie button").forEach(function(b){
+  var im=b.querySelector("img");
+  im.addEventListener("error",function(){
+    var v=document.createElement("div");v.className="vide";
+    v.textContent="Capture "+b.dataset.n+" à ajouter";b.replaceWith(v);
+  });
+  b.addEventListener("click",function(){lbi.src=im.src;lbi.alt=im.alt;lb.classList.add("ouvert")});
+});
+lb.addEventListener("click",function(){lb.classList.remove("ouvert")});
+addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("ouvert")});
+
+/* Copier l'adresse e-mail */
+var cp=document.getElementById("copie");
+cp.addEventListener("click",function(){
+  var mail="henintsoa_hardy28@gmail.com";
+  function ok(){cp.textContent="Adresse copiée !";setTimeout(function(){cp.textContent="Copier mon adresse"},2000)}
+  if(navigator.clipboard)navigator.clipboard.writeText(mail).then(ok,function(){location.href="mailto:"+mail});
+  else location.href="mailto:"+mail;
+});
+
+if(!calme){
+  /* Fiche 3D qui suit la souris */
+  var f=document.getElementById("fiche"),sc=f.parentNode;
+  sc.addEventListener("pointermove",function(e){
+    var r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    f.style.transform="rotateY("+(x*14)+"deg) rotateX("+(-y*14)+"deg) rotate(1deg)";
+  });
+  sc.addEventListener("pointerleave",function(){f.style.transform="rotate(1.6deg)"});
+
+  /* Boutons magnétiques */
+  document.querySelectorAll(".mag").forEach(function(b){
+    b.addEventListener("pointermove",function(e){
+      var r=b.getBoundingClientRect();
+      b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.2)+"px,"+((e.clientY-r.top-r.height/2)*.3)+"px)";
+    });
+    b.addEventListener("pointerleave",function(){b.style.transform=""});
+  });
+
+  /* Fond : points reliés réagissant à la souris */
+  var cv=document.getElementById("fond"),g=cv.getContext("2d"),W,H,pts=[],sx=-999,sy=-999;
+  function taille(){
+    W=cv.width=innerWidth;H=cv.height=innerHeight;
+    var n=Math.min(70,Math.floor(W*H/22000));pts=[];
+    for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});
+  }
+  addEventListener("resize",taille);taille();
+  addEventListener("pointermove",function(e){sx=e.clientX;sy=e.clientY});
+  (function boucle(){
+    g.clearRect(0,0,W,H);
+    pts.forEach(function(p,i){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      g.fillStyle="rgba(157,184,178,.55)";g.beginPath();g.arc(p.x,p.y,1.6,0,6.3);g.fill();
+      for(var j=i+1;j<pts.length;j++){
+        var q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<130){g.strokeStyle="rgba(157,184,178,"+(.2*(1-d/130))+")";g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}
+      }
+      var dm=Math.hypot(p.x-sx,p.y-sy);
+      if(dm<170){g.strokeStyle="rgba(243,192,76,"+(.5*(1-dm/170))+")";g.beginPath();g.moveTo(p.x,p.y);g.lineTo(sx,sy);g.stroke()}
+    });
+    requestAnimationFrame(boucle);
+  })();
+}
+
+/* Mini-gestion de stock */
+var items=[{n:"Ordinateurs portables",q:8,max:20,seuil:4},{n:"Imprimantes",q:5,max:20,seuil:3},{n:"Claviers",q:12,max:30,seuil:5}],
+    box=document.getElementById("stock"),al=document.getElementById("alerte");
+function dessine(){
+  box.innerHTML="";
+  items.forEach(function(it,i){
+    var d=document.createElement("div");d.className="art";
+    d.innerHTML='<strong>'+it.n+'</strong><div class="niv"><i class="'+(it.q<=it.seuil?"bas":"")+'" style="width:'+(it.q/it.max*100)+'%"></i></div>'+
+    '<div class="ctl"><button aria-label="Sortie de '+it.n+'">−</button><output>'+it.q+'</output><button aria-label="Entrée de '+it.n+'">+</button></div>';
+    var b=d.querySelectorAll("button");
+    b[0].onclick=function(){if(it.q>0){it.q--;maj(i)}};
+    b[1].onclick=function(){if(it.q<it.max){it.q++;maj(i)}};
+    box.appendChild(d);
+  });
+}
+function maj(i){
+  var it=items[i];dessine();
+  al.textContent=it.q<=it.seuil?"Stock bas : réapprovisionner « "+it.n+" » ("+it.q+" restants).":"";
+}
+dessine();
+})();
+</script>
 </body>
 </html>

@@ -2,270 +2,277 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio de Hardy Henintsoa, développeur web Laravel et créateur d'applications de gestion.">
-  <title>Hardy Henintsoa | Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio de Hardy Henintsoa, développeur web Laravel.">
+<title>Hardy Henintsoa | Portfolio</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-    :root {
-      --bg: #0b0b16;
-      --surface: #141426;
-      --purple: #9b7bff;
-      --text: #f5f3ff;
-      --muted: #aaa6c3;
-      --border: #292642;
-    }
+:root {
+  --bg: #0b0b16;
+  --surface: #151528;
+  --purple: #9b7bff;
+  --text: #f5f3ff;
+  --muted: #aaa6c3;
+  --border: #302b49;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(11, 11, 22, 0.95);
-      border-bottom: 1px solid var(--border);
-      padding: 18px 8%;
-    }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11,11,22,.96);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 8%;
+}
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-    .logo {
-      font-size: 22px;
-      font-weight: bold;
-      color: var(--purple);
-    }
+.logo {
+  color: var(--purple);
+  font-size: 24px;
+  font-weight: bold;
+}
 
-    nav ul {
-      display: flex;
-      gap: 22px;
-      list-style: none;
-      flex-wrap: wrap;
-    }
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 22px;
+  flex-wrap: wrap;
+}
 
-    nav a:hover {
-      color: var(--purple);
-    }
+nav a:hover {
+  color: var(--purple);
+}
 
-    section {
-      padding: 85px 8%;
-    }
+section {
+  padding: 85px 8%;
+}
 
-    .hero {
-      min-height: 80vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
+.hero {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
-    .hero .intro {
-      color: var(--purple);
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
+.intro {
+  color: var(--purple);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
 
-    h1 {
-      font-size: clamp(38px, 7vw, 68px);
-      line-height: 1.15;
-      margin: 15px 0;
-    }
+h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  line-height: 1.2;
+  margin: 15px 0;
+}
 
-    h1 span, h2 span {
-      color: var(--purple);
-    }
+h1 span, h2 span {
+  color: var(--purple);
+}
 
-    .hero p {
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 18px;
-    }
+.hero p {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 18px;
+}
 
-    .buttons {
-      display: flex;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin-top: 28px;
-    }
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 28px;
+}
 
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-weight: bold;
-      background: var(--purple);
-      color: #100d20;
-      transition: 0.3s;
-    }
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: var(--purple);
+  color: #100d20;
+  font-weight: bold;
+  transition: .3s;
+}
 
-    .btn:hover {
-      transform: translateY(-3px);
-      opacity: 0.9;
-    }
+.btn:hover {
+  transform: translateY(-3px);
+}
 
-    .btn-outline {
-      border: 1px solid var(--purple);
-      color: var(--text);
-      background: transparent;
-    }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--purple);
+  color: var(--text);
+}
 
-    h2 {
-      font-size: 34px;
-      margin-bottom: 20px;
-    }
+h2 {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
 
-    .section-description {
-      color: var(--muted);
-      max-width: 700px;
-      margin-bottom: 30px;
-    }
+.section-description {
+  color: var(--muted);
+  max-width: 700px;
+  margin-bottom: 30px;
+}
 
-    .about-box, .project-card, .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 25px;
-    }
+.about-box, .project-card, .skill-card, .contact-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 25px;
+}
 
-    .about-box p, .project-card p {
-      color: var(--muted);
-    }
+.about-box p, .project-card p, .contact-box p {
+  color: var(--muted);
+}
 
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
-    }
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 25px;
+}
 
-    .project-card h3 {
-      font-size: 23px;
-      margin-bottom: 10px;
-    }
+.project-card h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
 
-    .project-tag {
-      display: inline-block;
-      margin: 12px 5px 12px 0;
-      padding: 5px 10px;
-      border-radius: 20px;
-      background: #282044;
-      color: #c5b6ff;
-      font-size: 12px;
-    }
+.project-card h4 {
+  margin-top: 22px;
+  margin-bottom: 12px;
+  font-size: 17px;
+}
 
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin: 20px 0;
-    }
+.project-tag {
+  display: inline-block;
+  margin: 12px 5px 10px 0;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #292044;
+  color: #c5b6ff;
+  font-size: 12px;
+}
 
-    .gallery img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: 0.3s;
-    }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 15px 0 22px;
+}
 
-    .gallery img:hover {
-      transform: scale(1.03);
-      border-color: var(--purple);
-    }
+.gallery a {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
 
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 15px;
-    }
+.gallery img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  transition: .3s;
+}
 
-    .skill-card {
-      text-align: center;
-      color: var(--text);
-      font-weight: bold;
-    }
+.gallery a:hover img {
+  transform: scale(1.05);
+}
 
-    .contact-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 30px;
-    }
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
 
-    .contact-box p {
-      color: var(--muted);
-      margin: 10px 0;
-    }
+.skill-card {
+  text-align: center;
+  font-weight: bold;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-    }
+.contact-box a {
+  color: var(--purple);
+}
 
-    @media(max-width: 600px) {
-      header {
-        padding: 15px 5%;
-      }
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
 
-      nav {
-        justify-content: center;
-      }
+@media(max-width: 600px) {
+  header {
+    padding: 15px 5%;
+  }
 
-      nav ul {
-        justify-content: center;
-        gap: 12px;
-      }
+  nav {
+    justify-content: center;
+  }
 
-      section {
-        padding: 65px 6%;
-      }
-    }
-  </style>
+  nav ul {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+
+  .gallery img {
+    height: 130px;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <nav>
-    <div class="logo">Hardy.</div>
-    <ul>
-      <li><a href="#accueil">Accueil</a></li>
-      <li><a href="#apropos">À propos</a></li>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#competences">Compétences</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<nav>
+  <div class="logo">Hardy.</div>
+  <ul>
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 </header>
 
 <section class="hero" id="accueil">
   <p class="intro">BIENVENUE SUR MON PORTFOLIO</p>
-  <h1>Bonjour, je suis<br><span>Hardy Henintsoa.</span></h1>
+
+  <h1>Bonjour, je suis<br>
+  <span>Hardy Henintsoa.</span></h1>
+
   <p>
     Développeur d'applications web spécialisé dans Laravel.
     Je conçois des solutions numériques pour répondre
@@ -298,15 +305,15 @@
 
 <section id="projets">
   <h2>Mes <span>projets</span></h2>
+
   <p class="section-description">
-    Voici quelques projets sur lesquels j'ai travaillé.
+    Découvrez quelques projets sur lesquels j'ai travaillé.
     Chaque réalisation représente une expérience et une occasion
     de développer mes compétences.
   </p>
 
   <div class="projects">
 
-    <!-- PROJET GSIT -->
     <article class="project-card">
       <h3>GSIT – Gestion de Stock Informatique</h3>
 
@@ -344,18 +351,18 @@
       </div>
 
       <p>
-        Fonctionnalités : gestion des entrées et sorties,
-        suivi du stock, gestion des utilisateurs et des rôles,
-        ainsi que des outils d'importation et d'exportation.
+        <strong>Fonctionnalités :</strong>
+        gestion des entrées et sorties, suivi du stock,
+        gestion des utilisateurs et des rôles, outils
+        d'importation et d'exportation.
       </p>
     </article>
 
-    <!-- PROJET PPN -->
     <article class="project-card">
       <h3>Gestion de Commerce PPN</h3>
 
       <p>
-        Projet d'application web destiné à faciliter la gestion
+        Application web destinée à faciliter la gestion
         d'un commerce de produits de première nécessité :
         ventes, paiements et suivi des stocks.
       </p>
@@ -366,9 +373,7 @@
         <span class="project-tag">MySQL</span>
       </div>
 
-      <p>
-        Projet en cours de développement.
-      </p>
+      <p>Projet en cours de développement.</p>
     </article>
 
   </div>
